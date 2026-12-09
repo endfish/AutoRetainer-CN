@@ -38,6 +38,11 @@ public static unsafe class InventorySpaceManager
                 DuoLog.Warning($"Item {Task} is protected and won't be sold.");
                 return true;
             }
+            if(Utils.ItemsBannedFromSelling.Contains(Task.ItemID))
+            {
+                DuoLog.Warning($"Item {Task} is protected by default and won't be sold.");
+                return true;
+            }
             var slot = inv->Items[Task.Slot];
             if(Task.ItemID != slot.ItemId || slot.ItemId == 0 || slot.Quantity != Task.Quantity)
             {
@@ -86,9 +91,9 @@ public static unsafe class InventorySpaceManager
         return SellSlotTasks.Any(x => x.InventoryType == type && x.Slot == slot);
     }
 
-    public static void EnqueueSoftItemIfAllowed(uint ItemId, uint Quantity)
+    public static void EnqueueSoftItemIfAllowed(uint ItemId, uint Quantity, uint? condition)
     {
-        if(S.CabinetManager.ShouldExcludeItemFromProcessing(ItemId)) return;
+        if(Utils.ShouldExcludeItemByMirageOrCabinet(ItemId, condition)) return;
         var im = InventoryManager.Instance();
         foreach(var invType in InventorySpaceManager.GetAllowedToSellInventoryTypes())
         {
@@ -123,7 +128,7 @@ public static unsafe class InventorySpaceManager
                 {
                     if((Data.GetIMSettings().IMAutoVendorHard.Contains(item.ItemId) || (softAsHard && Data.GetIMSettings().IMAutoVendorSoft.Contains(item.ItemId))) 
                         && !TaskDesynthItems.DesynthEligible(item.ItemId)
-                        && !S.CabinetManager.ShouldExcludeItemFromProcessing(item.ItemId))
+                        && !Utils.ShouldExcludeItemByMirageOrCabinet(item.ItemId, item.Condition))
                     {
                         var task = new SellSlotTask(invType, (uint)i, item.ItemId, item.Quantity);
                         PluginLog.Information($"Enqueueing {task} for hard sale");

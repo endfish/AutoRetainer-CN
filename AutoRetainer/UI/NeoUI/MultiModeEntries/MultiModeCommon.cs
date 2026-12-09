@@ -11,6 +11,8 @@ public class MultiModeCommon : NeoUIEntry
         .Checkbox("Allow entering shared houses".Loc(), () => ref C.SharedHET)
         .Checkbox("Attempt to enter house on login even when Multi Mode is disabled".Loc(), () => ref C.HETWhenDisabled)
         .Checkbox("Do not teleport or enter house for retainers when already next to bell".Loc(), () => ref C.NoTeleportHetWhenNextToBell)
+        .Checkbox("Never enter houses on characters that do not have neither retainers nor deployables enabled".Loc(), () => ref C.NoHetWhenNothingEnabled)
+        .Checkbox("Try to enter a nearby house when enabling Multi Mode".Loc(), () => ref C.MultiHETOnEnable, "If you don't have teleportation options enabled you will have problems".Loc())
 
         .Section("Game startup".Loc())
         .Checkbox("Enable Multi Mode on Game Boot".Loc(), () => ref C.MultiAutoStart)
@@ -36,6 +38,7 @@ public class MultiModeCommon : NeoUIEntry
         .InputInt(100f, "Deployables list: remaining inventory slots warning".Loc(), () => ref C.UIWarningDepSlotNum.ValidateRange(2, 1000))
         .InputInt(100f, "Deployables list: remaining fuel warning".Loc(), () => ref C.UIWarningDepTanksNum.ValidateRange(20, 1000))
         .InputInt(100f, "Deployables list: remaining repair kit warning".Loc(), () => ref C.UIWarningDepRepairNum.ValidateRange(5, 1000))
+        .InputInt(100f, "Both lists: remaining gil warning".Loc(), () => ref C.UIWarningGil.ValidateRange(0, int.MaxValue))
 
         .Section("Teleportation".Loc())
         .Widget(() => ImGuiEx.Text("Lifestream plugin is required".Loc()))

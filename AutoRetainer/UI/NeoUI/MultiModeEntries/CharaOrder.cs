@@ -54,6 +54,12 @@ public class CharaOrder : NeoUIEntry
                     ImGuiEx.Tooltip("Allow this character to use FC buffs".Loc());
                     if(!C.FullAutoGCDeliveryUseBuffFCAction) ImGuiEx.Tooltip(EColor.RedBright, "You are required to enable this function globally as well in order for it to work.".Loc());
                     UIUtils.DragDropRepopulate("EnFcBuf", chr.NoFcBuffUse, ref chr.NoFcBuffUse);
+                    ImGui.SameLine();
+
+                    ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Tape, ref chr.DisallowedFromBuffPurchase, color: !C.FullAutoGCDeliveryBuyBuffFCAction ? ImGuiColors.DalamudRed : ImGuiColors.TankBlue, inverted: true);
+                    ImGuiEx.Tooltip("Allow this character to buy FC buffs".Loc());
+                    if(!C.FullAutoGCDeliveryBuyBuffFCAction) ImGuiEx.Tooltip(EColor.RedBright, "You are required to enable this function globally as well in order for it to work.".Loc());
+                    UIUtils.DragDropRepopulate("EnFcBuf2", chr.DisallowedFromBuffPurchase, ref chr.DisallowedFromBuffPurchase);
 
                     ImGui.SameLine();
 

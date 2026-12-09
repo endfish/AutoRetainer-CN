@@ -23,6 +23,13 @@ public sealed unsafe class GeneralSettings : InventoryManagementBase
         .Indent()
         .InputInt(150f, "Ventures remaining to trigger delivery, less or equal".Loc(), () => ref C.FullAutoGCDeliveryDeliverOnVentureLessThan)
         .Unindent()
+
+        .Checkbox("Trigger on ceruleum tanks and FC seals exhaustion".Loc(), () => ref C.FullAutoGCDeliveryDeliverOnCeruleumExhaust, "This may cause situation where you will just go to GC exchange every login.".Loc())
+        .Indent()
+        .InputInt(150f, "Ceruleum tanks remaining to trigger delivery, less or equal".Loc(), () => ref C.FullAutoGCDeliveryDeliverOnCeruleumLessThan)
+        .InputInt(150f, "FC points remaining to trigger delivery, less or equal".Loc(), () => ref C.FullAutoGCDeliveryDeliverOnFcPointsLessThan)
+        .Unindent()
+
         .Checkbox("Use Priority seal allowance, if possible".Loc(), () => ref C.FullAutoGCDeliveryUseBuffItem)
         .Widget(() =>
         {
@@ -50,6 +57,18 @@ public sealed unsafe class GeneralSettings : InventoryManagementBase
                 }
                 var cnt = C.OfflineData.Count(x => x.NoFcBuffUse);
                 ImGuiEx.TextWrapped("?? character(s) are excluded from FC buff usage. Navigate to \"Functions, Exclusions, Order\" section to exclude a character.".Loc(cnt));
+                ImGui.Checkbox("Buy buff if needed".Loc(), ref C.FullAutoGCDeliveryBuyBuffFCAction);
+                if(C.FullAutoGCDeliveryBuyBuffFCAction)
+                {
+                    ImGui.Indent();
+                    if(Data != null)
+                    {
+                        ImGuiEx.Checkbox("Exclude ?? from buff purchase".Loc(Data.NameWithWorldCensored), ref Data.DisallowedFromBuffPurchase);
+                    }
+                    var excluded = C.OfflineData.Count(x => x.DisallowedFromBuffPurchase);
+                    ImGuiEx.TextWrapped("?? character(s) are excluded from buff item purchase. Navigate to \"Functions, Exclusions, Order\" section to exclude a character.".Loc(excluded));
+                    ImGui.Unindent();
+                }
                 ImGui.Unindent();
             }
         })

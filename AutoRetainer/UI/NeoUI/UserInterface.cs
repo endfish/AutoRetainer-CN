@@ -49,6 +49,7 @@ public sealed unsafe class UserInterface : NeoUIEntry
         .Checkbox("Display only most significant icon in status bar".Loc(), () => ref C.StatusBarMSI)
         .SliderInt(120f, "Status bar icon size".Loc(), () => ref C.StatusBarIconWidth, 32, 128)
         .Checkbox("Open AutoRetainer window on game start".Loc(), () => ref C.DisplayOnStart)
+        .Checkbox("Open UI at plugin start".Loc(), () => ref C.WindowDefaultOpen)
         //.Checkbox("Skip item sell/trade confirmation while plugin is active", () => ref C.SkipItemConfirmations)
         .Checkbox("Enable title screen button (requires plugin restart)".Loc(), () => ref C.UseTitleScreenButton)
         .Checkbox("Hide character search".Loc(), () => ref C.NoCharaSearch)
@@ -64,7 +65,4 @@ public sealed unsafe class UserInterface : NeoUIEntry
         .Checkbox("Enable".Loc(), () => ref C.EnableDeployablesSort)
         .TextWrapped("This is purely visual order and does not affects character processing in any way.".Loc())
         .Widget(() => UIUtils.DrawSortableEnumList("dorder", C.DeployablesVisualOrders));
-
-
-
 }

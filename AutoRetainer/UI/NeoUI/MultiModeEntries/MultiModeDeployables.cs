@@ -17,6 +17,7 @@ public class MultiModeDeployables : NeoUIEntry
         .Checkbox("Sell items from Unconditional sell list right after deployment (requires retainers)".Loc(), () => ref C.VendorItemAfterVoyage)
         .Checkbox("Periodically check FC chest for gil upon entering workshop".Loc(), () => ref C.FCChestGilCheck, "Periodically checks the Free Company chest when entering the Workshop to keep the gil counter up to date.".Loc())
         .Indent()
+        .Checkbox("Also scan items in FC chests".Loc(), () => ref C.FCChestItemCheck)
         .SliderInt(150f, "Check frequency, hours".Loc(), () => ref C.FCChestGilCheckCd, 0, 24 * 5)
         .Widget("Reset cooldowns".Loc(), (x) =>
         {

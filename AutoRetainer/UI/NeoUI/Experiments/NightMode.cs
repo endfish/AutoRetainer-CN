@@ -18,5 +18,6 @@ internal class NightMode : ExperimentUIEntry
         ImGui.Checkbox("Do deployables in Night mode".Loc(), ref C.NightModeDeployables);
         ImGui.Checkbox("Make night mode status persistent".Loc(), ref C.NightModePersistent);
         ImGui.Checkbox("Make shutdown command activate night mode instead of shutting down the game".Loc(), ref C.ShutdownMakesNightMode);
+        ImGui.Checkbox("Auto-activate temporary night mode when workstation is locked".Loc(), ref C.NightModeAutoWsLocked);
     }
 }

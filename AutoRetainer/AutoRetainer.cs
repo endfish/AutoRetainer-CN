@@ -238,7 +238,11 @@ public unsafe class AutoRetainer : IDalamudPlugin
                     Content = $"Multi Mode will be enabled in {C.MultiModeOnPluginLoadDelay} seconds. Click here to cancel."
                 });
                 TaskManager.EnqueueDelay(C.MultiModeOnPluginLoadDelay * 1000);
-                TaskManager.Enqueue((Action)(() => MultiMode.Enabled = true));
+                TaskManager.Enqueue((Action)(() =>
+                {
+                    MultiMode.Enabled = true;
+                    BailoutManager.IsLogOnTitleEnabled = true;
+                }));
                 n.Click += delegate 
                 {
                     TaskManager.Abort(); 
@@ -248,6 +252,7 @@ public unsafe class AutoRetainer : IDalamudPlugin
             else
             {
                 MultiMode.Enabled = true;
+                BailoutManager.IsLogOnTitleEnabled = true;
             }
         }
     }
@@ -506,11 +511,12 @@ public unsafe class AutoRetainer : IDalamudPlugin
         else if(arguments.EqualsIgnoreCase("reset"))
         {
             P.TaskManager.Abort();
-            SchedulerMain.CharacterPostProcessLocked = false;
+            SchedulerMain.CharacterPostProcessLocked = null;
             Notify.Success("Reset completed".Loc());
         }
         else if(arguments.EqualsIgnoreCase("deliver"))
         {
+            TaskActivateSealSweetener.LastAttemptAt = 0;
             if(!P.TaskManager.IsBusy)
             {
                 TaskDeliverItems.Enqueue();
@@ -697,10 +703,20 @@ public unsafe class AutoRetainer : IDalamudPlugin
             //5800	60	8	0	False	他のデータセンター<Highlight>StringParameter(1)</Highlight>へ遊びに行っているため操作できません。
             //5800	60	8	0	False	Der Vorgang kann nicht ausgeführt werden, da der Charakter gerade das Datenzentrum <Highlight>StringParameter(1)</Highlight> bereist.
             //5800	60	8	0	False	Impossible d'exécuter cette commande. Le personnage se trouve dans un autre centre de traitement de données (<Highlight>StringParameter(1)</Highlight>).
-            if(message.ToString().StartsWithAny(Lang.UnableToVisitWorld))
+            if(Lang.UnableToVisitWorld(message.GetText()))
             {
 
                 MultiMode.Enabled = false;
+            }
+        }
+        else if(MultiMode.Active)
+        {
+            if(message.ToString() == LogMessage.Get(1669).Text.GetText())
+            {
+                Data.Enabled = false;
+                Data.WorkshopEnabled = false;
+                S.AnomalyWindow.Add("Character does not have enough gil for teleport (has ?? gil). Multi mode disabled on this character.".Loc(InventoryManager.Instance()->GetInventoryItemCount(1)));
+                Utils.CleanupOperations();
             }
         }
     }
